@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-01 — Refresh the public Solaris Horizons product section
+
+- Updated public product naming, including Ask Grian, and added the approved customer-value and proof-of-concept copy while retaining the in-development designation.
+- Replaced the displayed Governance concept with the approved simulated Monitoring design, preserving the accessible enlargement interaction and the existing product-section URL.
+
 ## 2026-11-18 — Temporarily hide public LENS login
 
 - Removed the public-site **LENS Login** control from the LENS product explanation under Founder direction so visitors without access are not invited into the private application.

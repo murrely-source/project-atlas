@@ -10,7 +10,7 @@ css = File.read(File.join(root, "app", "site.css"), encoding: "UTF-8")
 expected = [
   ["Home", "#home"],
   ["Solutions", "#solutions"],
-  ["LENS", "#lens"],
+  ["Solaris Horizons", "#lens"],
   ["About", "#about"],
   ["Contact", "#contact"]
 ]
