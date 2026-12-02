@@ -18,7 +18,7 @@ failures << "public metadata title is missing" unless html.include?("<title>Sola
 failures << "product-first meta description is missing" unless html.include?('name="description"') && html.include?("AI technology company building AI-powered products with responsible governance engineered into their foundation")
 failures << "Open Graph text metadata is incomplete" unless %w[og:type og:site_name og:title og:description].all? { |property| html.include?(%[property="#{property}"]) }
 failures << "Twitter text metadata is incomplete" unless html.include?('name="twitter:card"') && html.include?('name="twitter:title"') && html.include?('name="twitter:description"')
-failures << "shared public assets are not loaded" unless html.include?('href="site.css?v=0.22.15"') && html.include?('src="brand-config.js?v=0.22.11"') && html.include?('src="contact-config.js"') && html.include?('src="site.js?v=0.22.9"')
+failures << "shared public assets are not loaded" unless html.include?('href="site.css?v=0.22.15"') && html.include?('src="brand-config.js?v=0.24.0"') && html.include?('src="contact-config.js"') && html.include?('src="site.js?v=0.24.0"')
 favicon_references = [
   'rel="icon" href="favicon.ico" sizes="any"',
   'rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png"',
@@ -27,26 +27,26 @@ favicon_references = [
 ]
 failures << "approved Solaris Lucerna favicon references are incomplete" unless favicon_references.all? { |reference| html.include?(reference) }
 failures << "approved Solaris Lucerna favicon files are incomplete" unless %w[favicon.ico favicon-16x16.png favicon-32x32.png apple-touch-icon.png].all? { |filename| File.file?(File.join(app, filename)) }
-failures << "public interaction script is not cache-versioned" unless html.include?('src="site.js?v=0.22.9"')
-failures << "public navigation configuration is not cache-versioned" unless html.include?('src="brand-config.js?v=0.22.11"')
+failures << "public interaction script is not cache-versioned" unless html.include?('src="site.js?v=0.24.0"')
+failures << "public navigation configuration is not cache-versioned" unless html.include?('src="brand-config.js?v=0.24.0"')
 failures << "public-site stylesheet is not cache-versioned" unless html.include?('href="site.css?v=0.22.15"')
 failures << "centralized corporate identity is incomplete" unless config.include?('companyName: "Solaris Lucerna"') && config.include?('tagline: "Illuminating Responsible Intelligence"')
-failures << "LENS name is not centralized" unless config.include?('name: "LENS"') && config.include?('heroCtaLabel: "Discover LENS"') && config.include?('expansion: "Lucerna Executive Navigation System"') && config.include?("Solaris Lucerna's first software platform, designed to help organizations govern their adoption and use of artificial intelligence")
+failures << "Solaris Horizons name is not centralized" unless config.include?('name: "Solaris Horizons"') && config.include?("Solaris Lucerna's first software platform, designed to help organizations govern their adoption and use of artificial intelligence")
 failures << "retired Nexus name remains user-facing" if html.match?(/\bNexus\b/i)
 failures << "legacy advisory name remains user-facing" if html.match?(/Solaris AI Risk|solarisadvisoryai/i)
 failures << "homepage sections are incomplete" unless %w[home about perspective solutions lens contact].all? { |id| html.include?(%[id="#{id}"]) }
-prototype_asset = "assets/lens-intelligence-prototype-accessible-light.png"
-prototype_heading = "A Preview of the LENS Experience"
-prototype_support = "An illustrative look at the LENS Governance workspace, showing how organizational governance activities, diagnostic scheduling, security-related actions, and decisions requiring attention could be presented in a unified experience."
-prototype_disclosure = "Concept preview: This interface contains sample data and represents an evolving product concept. The final interface, functionality, and available capabilities may differ as development progresses."
-prototype_alt = "Concept mockup of the LENS Governance overview dashboard."
-prototype_expanded_alt = "Expanded concept mockup of the LENS Governance overview dashboard."
-prototype_dimensions = 'width="1536" height="1024"'
-prototype_versioned_source = 'assets/lens-intelligence-prototype-accessible-light.png?v=0.23.0'
-failures << "approved LENS Intelligence prototype preview is incomplete" unless File.file?(File.join(app, prototype_asset)) && [prototype_heading, prototype_support, prototype_disclosure, prototype_alt, prototype_expanded_alt, prototype_dimensions, prototype_versioned_source].all? { |copy| html.include?(copy) }
-failures << "approved LENS Intelligence prototype image hash changed" unless Digest::SHA256.file(File.join(app, prototype_asset)).hexdigest == "86dd5c2fdc4877dc90b1d69f74d05faaad8bea72cc6c764d18160a9ce6851a99"
-failures << "LENS Intelligence prototype preview is not between Planned Capabilities and Current Status" unless html.index("Planned Capabilities") < html.index(prototype_heading) && html.index(prototype_heading) < html.index("Current Status")
-failures << "LENS Intelligence prototype lightbox is incomplete" unless html.include?('id="lens-prototype-trigger"') && html.include?('aria-haspopup="dialog"') && html.include?('aria-label="Open a larger view of the LENS Governance concept preview."') && html.include?('id="lens-prototype-dialog"') && html.include?('aria-label="Expanded LENS Governance concept preview"') && html.include?('id="lens-prototype-close"') && script.include?("prototypeDialog.showModal()") && script.include?('event.target === prototypeDialog') && script.include?('prototypeTrigger.focus({ preventScroll: true })')
+prototype_asset = "assets/solaris-horizons-governance-monitoring-concept.png"
+prototype_heading = "A Preview of the Solaris Horizons Experience"
+prototype_support = "A preview of the proposed Governance Monitoring experience in Solaris Horizons."
+prototype_disclosure = "Design concept shown with simulated data. No live sources are connected."
+prototype_alt = "Proposed Solaris Horizons Governance Monitoring dashboard with simulated delivery metrics and incident information."
+prototype_expanded_alt = "Proposed Solaris Horizons Governance Monitoring dashboard with simulated delivery metrics and incident information."
+prototype_dimensions = 'width="2048" height="1190"'
+prototype_source = 'assets/solaris-horizons-governance-monitoring-concept.png'
+failures << "approved Solaris Horizons Monitoring concept preview is incomplete" unless File.file?(File.join(app, prototype_asset)) && [prototype_heading, prototype_support, prototype_disclosure, prototype_alt, prototype_expanded_alt, prototype_dimensions, prototype_source].all? { |copy| html.include?(copy) }
+failures << "approved Solaris Horizons Monitoring concept image hash changed" unless Digest::SHA256.file(File.join(app, prototype_asset)).hexdigest == "3bbc2ca97fed534a72a3604148470390c0d89f826ba13cd1af8538af8dd7a5b4"
+failures << "Solaris Horizons Monitoring concept preview is not between Planned Capabilities and Current Status" unless html.index("Planned Capabilities") < html.index(prototype_heading) && html.index(prototype_heading) < html.index("Current Status")
+failures << "Solaris Horizons Monitoring concept lightbox is incomplete" unless html.include?('id="lens-prototype-trigger"') && html.include?('aria-haspopup="dialog"') && html.include?('aria-label="View larger: Solaris Horizons Governance Monitoring design concept"') && html.include?('id="lens-prototype-dialog"') && html.include?('aria-label="Expanded Solaris Horizons Governance Monitoring design concept"') && html.include?('id="lens-prototype-close"') && script.include?("prototypeDialog.showModal()") && script.include?('event.target === prototypeDialog') && script.include?('prototypeTrigger.focus({ preventScroll: true })')
 failures << "removed Resources surface remains" if html.match?(/id="resources"|Resources &amp; Publications|resource-(?:grid|card|type)|status-label/i) || config.match?(/label: "Resources"|href: "#resources"/) || css.match?(/\.resources-section|\.resource-(?:grid|card|type)|\.status-label/)
 failures << "educational narrative does not precede Solutions" unless html.index('id="perspective"') < html.index('id="solutions"')
 approved_about_copy = [
@@ -54,13 +54,13 @@ approved_about_copy = [
   "Solaris Lucerna is an AI technology company building AI-powered products designed to extend human capability. Its products are developed with accountability, oversight, transparency, security, and responsible data practices engineered into their foundation.",
   "For Solaris Lucerna, responsible intelligence means technology that supports human judgment while keeping the decisions surrounding AI visible, understandable, and open to appropriate challenge. Capability advances together with the structures needed to govern how that capability is used.",
   "Responsible governance is therefore part of the product-development lifecycle—from initial design and deployment through monitoring, improvement, and eventual retirement. This approach helps technology remain aligned with the people, organizations, and responsibilities it serves.",
-  "LENS, the Lucerna Executive Navigation System, is the first expression of that philosophy. Currently in development, LENS is designed to make responsible AI governance more visible, operational, understandable, and actionable without replacing the human judgment on which accountable decisions depend."
+  "Solaris Horizons is the first expression of that philosophy. Currently in development, Solaris Horizons is designed to make responsible AI governance more visible, operational, understandable, and actionable without replacing the human judgment on which accountable decisions depend."
 ]
 failures << "approved About positioning copy is incomplete or altered" unless approved_about_copy.all? { |copy| html.include?(copy) }
 failures << "About section label changed" unless html.include?('<p class="eyebrow">What Solaris Lucerna Does</p>')
 failures << "public site retains consultancy positioning" if html.match?(/\badvis(?:ory|or|ors)\b|consult(?:ing|ant|ancy)|\bengagements?\b/i) || config.match?(/\badvis(?:ory|or|ors)\b|consult(?:ing|ant|ancy)|\bengagements?\b/i)
 failures << "AI technology company positioning is incomplete" unless html.include?("Solaris Lucerna is an AI technology company") && html.include?("building AI-powered products")
-failures << "LENS is not positioned as Solaris Lucerna's first product" unless html.include?("Solaris Lucerna's first software platform") && html.include?("LENS, the Lucerna Executive Navigation System, is the first expression of that philosophy")
+failures << "LENS is not positioned as Solaris Lucerna's first product" unless html.include?("Solaris Lucerna's first software platform") && html.include?("Solaris Horizons is the first expression of that philosophy")
 approved_longer_view_copy = [
   "Artificial intelligence is the next chapter in a much longer human story.",
   "People have always created tools that extend memory, communication, calculation, and reach. AI continues that history of expanding human capability.",
@@ -82,7 +82,7 @@ approved_solutions_narrative_copy = [
   "Governance is not an addition to our products. It is part of their foundation.",
   "From initial design through deployment, monitoring, improvement, and eventual retirement, Solaris Lucerna products are developed around a simple principle:",
   "Capability and responsibility should advance together.",
-  "Our first expression of that principle is LENS."
+  "Our first expression of that principle is Solaris Horizons."
 ]
 failures << "approved Solutions heading copy is incomplete or altered" unless approved_solutions_html_copy.all? { |copy| html.include?(copy) }
 failures << "approved Solutions narrative is incomplete or altered" unless approved_solutions_narrative_copy.all? { |copy| html.include?(copy) }
@@ -93,11 +93,16 @@ failures << "Solutions narrative hierarchy is incomplete" unless html.include?('
 hero_section = html[/<section class="hero section".*?<\/section>/m].to_s
 failures << "removed Hero CTA remains" if hero_section.match?(/<a\b|data-product-cta|Explore Our Solutions|Discover LENS/)
 failures << "empty Hero action wrapper remains" if hero_section.match?(/hero-support|button-group/)
-failures << "product naming is incomplete" unless html.scan(/\bLENS\b/).length >= 4 && html.include?("Lucerna Executive Navigation System")
-failures << "LENS identity hierarchy is incomplete" unless html.match?(%r{<h2 id="lens-title"><span data-product-name></span></h2>\s*<p class="eyebrow" data-product-expansion></p>\s*<p class="product-expansion">In Development</p>})
+failures << "obsolete product branding remains in public content" if [html, config].any? { |value| value.match?(/\bLENS\b|Lucerna Executive Navigation System/) }
+failures << "LENS identity hierarchy is incomplete" unless html.match?(%r{<h2 id="lens-title"><span data-product-name>Solaris Horizons</span></h2>\s*<p class="product-expansion">In Development</p>})
 failures << "LENS is not presented as the first software platform" unless html.include?("is Solaris Lucerna's first software platform, designed to help organizations govern their adoption and use of artificial intelligence") && !html.include?("Solaris <span data-product-name></span>")
-failures << "LENS development status is unclear" unless html.include?("In Development") && html.include?("is in active development, with work progressing across its foundational governance capabilities and supporting product experience")
-failures << "LENS human-judgment limitation is missing" unless html.include?("Rather than replacing human judgment") && html.include?("Technology is never the hero. Humanity is.")
+failures << "LENS development status is unclear" unless html.include?("In Development") && html.include?("The initial Solaris Horizons proof of concept is complete. The product remains in active development.")
+customer_value = "Solaris Horizons respects the knowledge people already possess while helping them deepen their understanding, strengthen their judgment and become more capable in the practice of responsible AI governance."
+approved_copy_sequence = ["Rather than replacing human judgment", customer_value, "Its development follows a human-first philosophy:", "Technology is never the hero. Humanity is."]
+copy_positions = approved_copy_sequence.map { |copy| html.index(copy) }
+failures << "approved customer-value and human-first copy is missing or out of order" unless copy_positions.all? && copy_positions == copy_positions.sort
+failures << "preview disclosure is not visible immediately below the trigger" unless html.match?(%r{</button>\s*<figcaption id="governance-preview-caption">#{Regexp.escape(prototype_disclosure)}</figcaption>}) && html.scan('aria-describedby="governance-preview-caption"').size == 2
+failures << "public descriptions do not identify the product as in development" unless html.scan("Its first software platform, Solaris Horizons, is in development.").size == 3
 lens_copy = html[/<div class="lens-copy">.*?<\/div>/m].to_s
 failures << "temporarily hidden LENS login remains in the product explanation" if lens_copy.match?(/LENS Login|lens\.solarislucerna\.ai/)
 failures << "temporarily hidden LENS login remains in the primary navigation" if config.include?('href: "https://lens.solarislucerna.ai/')
@@ -107,15 +112,15 @@ failures << "planned capabilities do not use the approved balanced desktop layou
 failures << "planned capability column dividers do not preserve equal rendered spacing around the row divider" unless css.include?("--capability-divider-gap: .75rem;") && css.include?("--capability-row-offset: 1rem;") && css.include?(".capability-panel li:not(:nth-child(3n))::after") && css.include?(".capability-panel li:nth-child(-n + 3)::after { bottom: calc(var(--capability-divider-gap) - var(--capability-row-offset)); }") && css.include?(".capability-panel li:nth-child(n + 4)::after { top: var(--capability-divider-gap); }")
 
 expected_lens_capabilities = [
-  "LENS Intelligence: Planned to organize developments in AI, governance, regulation and standards for review, helping leaders identify information relevant to oversight.",
-  "LENS Diagnostic: Being designed to assess organizational AI governance strengths and gaps. Its scope does not include individual model performance testing or technical vulnerability scanning.",
+  "Intelligence: Planned to organize developments in AI, governance, regulation and standards for review, helping leaders identify information relevant to oversight.",
+  "Diagnostic: Being designed to assess organizational AI governance strengths and gaps. Its scope does not include individual model performance testing or technical vulnerability scanning.",
   "Governance: A planned workspace for organizing governance activities, responsibilities and decisions about organizational AI use.",
   "Knowledge: A planned environment for organizing information and evidence that support AI governance.",
-  "Ask LENS: A planned assistance capability to help users work with relevant information across LENS, subject to human judgment and appropriate governance boundaries.",
+  "Ask Grian: A planned assistance capability to help users work with relevant information across Solaris Horizons, subject to human judgment and appropriate governance boundaries.",
   "Tasks: A planned workspace for tracking assigned governance work, due dates and progress, with human oversight of completion and verification."
 ]
 failures << "planned LENS capabilities are incomplete" unless expected_lens_capabilities.all? { |capability| config.include?(capability) }
-failures << "neutral company contact language is missing" unless html.include?("Contact Solaris Lucerna with questions about the company, its technology, or LENS.")
+failures << "neutral company contact language is missing" unless html.include?("Contact Solaris Lucerna with questions about the company, its technology, or Solaris Horizons.")
 failures << "production contact form is incomplete" unless html.include?('<form class="contact-form" id="contact-form" novalidate>') && %w[fullName company email phone subject message].all? { |name| html.include?(%[name="#{name}"]) }
 failures << "contact endpoint is not centralized" unless contact_config.scan(/https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec/).length == 1 && !html.include?("AKfycbw30") && !script.include?("AKfycbw30")
 failures << "Turnstile frontend configuration is incomplete" unless contact_config.include?('turnstileSiteKey: "0x4AAAAAAD5JTPEstTe-ZHcG"') && html.include?("https://challenges.cloudflare.com/turnstile/v0/api.js") && script.include?("window.turnstile.render")

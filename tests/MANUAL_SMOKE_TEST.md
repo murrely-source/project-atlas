@@ -8,7 +8,7 @@ Run after each public-site UI change.
 - [ ] The page title and description identify Solaris Lucerna as an AI technology company building AI-powered products responsibly.
 - [ ] No user-facing Solaris Nexus, Project Atlas, advisory-name, or legacy website references appear.
 - [ ] The wordmark reads **SOLARIS LUCERNA** and the tagline reads **Illuminating Responsible Intelligence**.
-- [ ] The primary navigation contains Home, Solutions, LENS, About, and Contact in that order.
+- [ ] The primary navigation contains Home, Solutions, Solaris Horizons, About, and Contact in that order; the existing `#lens` link still works.
 - [ ] Navigation links move to the correct homepage sections without reloading.
 - [ ] Every navigation destination aligns beneath the sticky header with the same visual offset; moving through the navigation in order always moves through the page in the same order.
 - [ ] The hero contains only the Solaris Lucerna identity and approved tagline, without a supporting sentence or call-to-action buttons over the artwork.
@@ -16,14 +16,15 @@ Run after each public-site UI change.
 - [ ] No public copy presents Solaris Lucerna as an advisory practice, consultancy, professional-services business, or provider of executive guidance.
 - [ ] The approved `hero-sunrise.png` artwork spans the full viewport as a seamless hero background without side gutters, distortion, dimming, overlays, filters, or placeholder content.
 - [ ] Solutions renders the approved product-first copy as one continuous narrative hierarchy without numbered cards, consulting, advisory, service, future-product, pricing, or unsupported capability claims.
-- [ ] LENS is presented as the **Lucerna Executive Navigation System**, Solaris Lucerna's first product and platform for responsible AI governance and executive navigation, and is described as complementing rather than replacing human judgment.
-- [ ] LENS is clearly marked **In Development**, and its detailed status remains **active design and development**.
+- [ ] Solaris Horizons is presented as Solaris Lucerna's first software platform, complementing rather than replacing human judgment.
+- [ ] Solaris Horizons is marked **In Development**. Current Status says the initial proof of concept is complete and the product remains in active development.
+- [ ] The proposed Governance Monitoring image shows the simulated-data disclosure. The visible caption repeats it, image alt text describes the proposed dashboard, and View larger opens and closes by keyboard and restores focus.
 - [ ] No **LENS Login** control or `lens.solarislucerna.ai` destination appears in the public LENS section or either primary navigation.
 - [ ] Anonymous access to the LENS domain reaches the founder login without exposing protected LENS content; successful sign-in, sign-out, and session expiry preserve the existing application boundary.
 - [ ] The Planned Capabilities sequence note has additional breathing room beneath the final capability divider without changing the panel layout.
 - [ ] No Resources navigation item, section, placeholder, or broken `#resources` anchor remains.
-- [ ] About identifies Solaris Lucerna as an AI technology company, explains responsible intelligence and governance by design, and introduces LENS as the first expression of that philosophy without duplicating LENS feature detail.
-- [ ] Contact invites neutral company, technology, or LENS questions without offering advisory support, consulting engagements, demos, trials, pricing, or release dates.
+- [ ] About identifies Solaris Lucerna as an AI technology company and introduces Solaris Horizons as the first expression of its philosophy without duplicating feature detail.
+- [ ] Contact invites neutral company, technology, or Solaris Horizons questions without offering advisory support, consulting engagements, demos, trials, pricing, or release dates.
 - [ ] The Contact section contains labelled Full Name, Company, Email Address, Phone Number, Subject, and Message fields; only Phone Number is optional.
 - [ ] Required and malformed-email errors appear inline and in the focusable error summary without clearing entered values.
 - [ ] Cloudflare Turnstile renders on an approved hostname, expires and resets safely, and prevents submission without a valid token.
