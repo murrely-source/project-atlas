@@ -72,7 +72,7 @@ failures << "A Longer View narrative hierarchy is incomplete" unless html.includ
 approved_solutions_html_copy = [
   '<p class="eyebrow">Solutions</p>',
   "Technology built with responsibility at its foundation.",
-  "Solaris Lucerna develops AI-powered technology designed to extend human capability while keeping accountability, oversight, security, and responsible data practices part of how that technology is built and operated."
+  "Solaris Lucerna builds AI-powered technology designed to keep accountability, oversight, security and responsible data practices part of how it works. Solaris Horizons, our first platform, is in development."
 ]
 approved_solutions_narrative_copy = [
   "We approach artificial intelligence not simply as a capability to deploy, but as technology that must function responsibly within the human systems it serves.",
@@ -95,6 +95,12 @@ failures << "removed Hero CTA remains" if hero_section.match?(/<a\b|data-product
 failures << "empty Hero action wrapper remains" if hero_section.match?(/hero-support|button-group/)
 failures << "obsolete product branding remains in public content" if [html, config].any? { |value| value.match?(/\bLENS\b|Lucerna Executive Navigation System/) }
 failures << "LENS identity hierarchy is incomplete" unless html.match?(%r{<h2 id="lens-title"><span data-product-name>Solaris Horizons</span></h2>\s*<p class="product-expansion">In Development</p>})
+horizons_question = "Who approved that use of AI?"
+horizons_question_copy = "People across a business are putting AI to work, and it isn't always clear who reviewed it, why it was approved or what conditions came with it. Solaris Horizons is being built to help startups and small to midsize businesses keep that record."
+failures << "approved Solaris Horizons accountability question is missing or misplaced" unless html.match?(%r{<p class="product-expansion">In Development</p>\s*<h3>#{Regexp.escape(horizons_question)}</h3>\s*<p>#{Regexp.escape(horizons_question_copy)}</p>})
+horizons_copy_section = html[/<div class="lens-copy">.*?<\/div>/m].to_s
+failures << "Solaris Horizons accountability question is outside the product explanation" unless horizons_copy_section.include?(horizons_question) && horizons_copy_section.include?(horizons_question_copy)
+failures << "old Solutions introduction remains" if html.include?("Solaris Lucerna develops AI-powered technology designed to extend human capability")
 failures << "LENS is not presented as the first software platform" unless html.include?("is Solaris Lucerna's first software platform, designed to help organizations govern their adoption and use of artificial intelligence") && !html.include?("Solaris <span data-product-name></span>")
 failures << "LENS development status is unclear" unless html.include?("In Development") && html.include?("The initial Solaris Horizons proof of concept is complete. The product remains in active development.")
 customer_value = "Solaris Horizons respects the knowledge people already possess while helping them deepen their understanding, strengthen their judgment and become more capable in the practice of responsible AI governance."

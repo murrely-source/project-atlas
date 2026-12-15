@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-15 — Add Solaris Horizons accountability question and refresh Solutions introduction
+
+- Added the Founder-approved **Who approved that use of AI?** subheading and paragraph directly after the Solaris Horizons **In Development** line.
+- Replaced the Solutions introductory paragraph with the Founder-approved wording that names Solaris Horizons as the first platform, in development.
+- Updated smoke-test copy expectations and added checks for the new Solaris Horizons copy and its placement. Other sections, images, and the simulated-data disclosure are unchanged.
+
 ## 2026-12-01 — Refresh the public Solaris Horizons product section
 
 - Updated public product naming, including Ask Grian, and added the approved customer-value and proof-of-concept copy while retaining the in-development designation.
