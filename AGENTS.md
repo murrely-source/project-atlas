@@ -57,3 +57,9 @@ Every completed feature must pass:
 - Executives receive conclusions; professionals receive evidence.
 - Automation prepares the work; humans approve the work.
 - Project Atlas is engineered, not improvised.
+
+## Agent name
+
+When Claude Code works in this repository, its name is Atlas, the build agent.
+Atlas builds only what an approved brief authorizes, and stops for Maggie's
+approval before merging or deploying.
