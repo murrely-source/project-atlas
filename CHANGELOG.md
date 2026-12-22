@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-22 — Update Solaris Horizons audience sentence
+
+- Replaced the Solaris Horizons audience sentence under **Who approved that use of AI?** so it describes midsize businesses that already use AI, across industries including insurance and legal services, and notes that smaller companies facing the same decisions may be a fit, matching the approved business plan.
+- Updated the matching smoke-test copy expectation. Other copy, the contact form, styles, images, scripts and data are unchanged.
+
 ## 2026-12-15 — Add Solaris Horizons accountability question and refresh Solutions introduction
 
 - Added the Founder-approved **Who approved that use of AI?** subheading and paragraph directly after the Solaris Horizons **In Development** line.
