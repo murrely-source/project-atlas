@@ -96,7 +96,7 @@ failures << "empty Hero action wrapper remains" if hero_section.match?(/hero-sup
 failures << "obsolete product branding remains in public content" if [html, config].any? { |value| value.match?(/\bLENS\b|Lucerna Executive Navigation System/) }
 failures << "LENS identity hierarchy is incomplete" unless html.match?(%r{<h2 id="lens-title"><span data-product-name>Solaris Horizons</span></h2>\s*<p class="product-expansion">In Development</p>})
 horizons_question = "Who approved that use of AI?"
-horizons_question_copy = "People across a business are putting AI to work, and it isn't always clear who reviewed it, why it was approved or what conditions came with it. Solaris Horizons is being built to help startups and small to midsize businesses keep that record."
+horizons_question_copy = "People across a business are putting AI to work, and it isn't always clear who reviewed it, why it was approved or what conditions came with it. Solaris Horizons is being built to help midsize businesses that already use AI, across industries including insurance and legal services, keep that record. Smaller companies that face the same decisions may be a fit too."
 failures << "approved Solaris Horizons accountability question is missing or misplaced" unless html.match?(%r{<p class="product-expansion">In Development</p>\s*<h3>#{Regexp.escape(horizons_question)}</h3>\s*<p>#{Regexp.escape(horizons_question_copy)}</p>})
 horizons_copy_section = html[/<div class="lens-copy">.*?<\/div>/m].to_s
 failures << "Solaris Horizons accountability question is outside the product explanation" unless horizons_copy_section.include?(horizons_question) && horizons_copy_section.include?(horizons_question_copy)
