@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-22 — Refine Solaris Horizons audience sentence
+
+- Reworded the Solaris Horizons audience sentence under **Who approved that use of AI?** for clarity: Solaris Horizons is being built to give midsize businesses that already use AI, including those in insurance and legal services, one place to review each use and record the decision. The audience still matches the approved business plan, and the closing sentence about smaller companies is unchanged.
+- Updated the matching smoke-test copy expectation. Other copy, the contact form, styles, images, scripts and data are unchanged.
+
 ## 2026-12-22 — Update Solaris Horizons audience sentence
 
 - Replaced the Solaris Horizons audience sentence under **Who approved that use of AI?** so it describes midsize businesses that already use AI, across industries including insurance and legal services, and notes that smaller companies facing the same decisions may be a fit, matching the approved business plan.
