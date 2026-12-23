@@ -196,6 +196,9 @@
 
   function setContactFieldError(field, message) {
     const error = document.querySelector(`#${field.id}-error`);
+    if (!error) {
+      return;
+    }
     field.setAttribute("aria-invalid", message ? "true" : "false");
     error.textContent = message;
   }
@@ -220,7 +223,7 @@
 
   function validateContactForm() {
     const errors = [];
-    contactForm.querySelectorAll("input, textarea").forEach((field) => {
+    contactForm.querySelectorAll(".form-field input, .form-field textarea").forEach((field) => {
       const message = contactFieldMessage(field);
       setContactFieldError(field, message);
       if (message) {

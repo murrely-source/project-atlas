@@ -18,7 +18,7 @@ failures << "public metadata title is missing" unless html.include?("<title>Sola
 failures << "product-first meta description is missing" unless html.include?('name="description"') && html.include?("AI technology company building AI-powered products with responsible governance engineered into their foundation")
 failures << "Open Graph text metadata is incomplete" unless %w[og:type og:site_name og:title og:description].all? { |property| html.include?(%[property="#{property}"]) }
 failures << "Twitter text metadata is incomplete" unless html.include?('name="twitter:card"') && html.include?('name="twitter:title"') && html.include?('name="twitter:description"')
-failures << "shared public assets are not loaded" unless html.include?('href="site.css?v=0.22.15"') && html.include?('src="brand-config.js?v=0.24.0"') && html.include?('src="contact-config.js"') && html.include?('src="site.js?v=0.24.0"')
+failures << "shared public assets are not loaded" unless html.include?('href="site.css?v=0.22.15"') && html.include?('src="brand-config.js?v=0.24.0"') && html.include?('src="contact-config.js"') && html.include?('src="site.js?v=0.24.1"')
 favicon_references = [
   'rel="icon" href="favicon.ico" sizes="any"',
   'rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png"',
@@ -27,7 +27,7 @@ favicon_references = [
 ]
 failures << "approved Solaris Lucerna favicon references are incomplete" unless favicon_references.all? { |reference| html.include?(reference) }
 failures << "approved Solaris Lucerna favicon files are incomplete" unless %w[favicon.ico favicon-16x16.png favicon-32x32.png apple-touch-icon.png].all? { |filename| File.file?(File.join(app, filename)) }
-failures << "public interaction script is not cache-versioned" unless html.include?('src="site.js?v=0.24.0"')
+failures << "public interaction script is not cache-versioned" unless html.include?('src="site.js?v=0.24.1"')
 failures << "public navigation configuration is not cache-versioned" unless html.include?('src="brand-config.js?v=0.24.0"')
 failures << "public-site stylesheet is not cache-versioned" unless html.include?('href="site.css?v=0.22.15"')
 failures << "centralized corporate identity is incomplete" unless config.include?('companyName: "Solaris Lucerna"') && config.include?('tagline: "Illuminating Responsible Intelligence"')
@@ -131,6 +131,10 @@ failures << "production contact form is incomplete" unless html.include?('<form 
 failures << "contact endpoint is not centralized" unless contact_config.scan(/https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec/).length == 1 && !html.include?("AKfycbw30") && !script.include?("AKfycbw30")
 failures << "Turnstile frontend configuration is incomplete" unless contact_config.include?('turnstileSiteKey: "0x4AAAAAAD5JTPEstTe-ZHcG"') && html.include?("https://challenges.cloudflare.com/turnstile/v0/api.js") && script.include?("window.turnstile.render")
 failures << "contact request does not use preflight-safe JSON transport" unless script.include?('"Content-Type": "text/plain;charset=UTF-8"') && script.include?("body: JSON.stringify(payload)") && script.include?('redirect: "follow"')
+contact_validation = script[/function validateContactForm\(\) \{.*?\n  \}/m].to_s
+contact_field_error = script[/function setContactFieldError\(field, message\) \{.*?\n  \}/m].to_s
+failures << "contact validation includes inputs injected by Turnstile" unless contact_validation.include?('contactForm.querySelectorAll(".form-field input, .form-field textarea")') && html.match?(/<div class="turnstile-field">\s*<p[^>]*>.*?<\/p>\s*<div id="contact-turnstile"/m)
+failures << "contact validation throws when a field has no error element" unless contact_field_error.match?(/if \(!error\) \{\s*return;\s*\}.*error\.textContent = message;/m)
 failures << "contact submit listener is not registered" unless script.include?('function initializeContactForm()') && script.include?('contactForm.addEventListener("submit", async (event) =>') && script.include?("initializeContactForm();")
 failures << "Turnstile initialization is not connected" unless script.include?("window.onSolarisTurnstileReady = initializeContactTurnstile") && script.match?(/if \(window\.turnstile\) \{\s*initializeContactTurnstile\(\);\s*\}/)
 failures << "configured contact endpoint is not used" unless script.include?("fetch(contactConfig.endpointUrl")
