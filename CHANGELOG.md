@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23 — Fix contact form submission
+
+- Fixed **Send Message** doing nothing once Cloudflare Turnstile had loaded. Validation now checks only the visible form fields, not the hidden input Turnstile adds, and a field without an error element no longer stops the submit handler.
+- Updated the public `site.js` resource version so browsers load the fix, and added smoke-test checks for both changes. The endpoint, Turnstile setup, wording and styles are unchanged.
+
 ## 2026-12-22 — Refine Solaris Horizons audience sentence
 
 - Reworded the Solaris Horizons audience sentence under **Who approved that use of AI?** for clarity: Solaris Horizons is being built to give midsize businesses that already use AI, including those in insurance and legal services, one place to review each use and record the decision. The audience still matches the approved business plan, and the closing sentence about smaller companies is unchanged.
