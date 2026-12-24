@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23 — Reword Solaris Horizons description sentence
+
+- Reworded the Solaris Horizons description sentence in the product section in plain language, replacing internal terms that first-time visitors may not know. The meaning is unchanged.
+- Other copy, the contact form, styles, images, scripts, data and resource versions are unchanged.
+
 ## 2026-12-23 — Fix contact form submission
 
 - Fixed **Send Message** doing nothing once Cloudflare Turnstile had loaded. Validation now checks only the visible form fields, not the hidden input Turnstile adds, and a field without an error element no longer stops the submit handler.
