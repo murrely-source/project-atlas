@@ -18,7 +18,7 @@ failures << "public metadata title is missing" unless html.include?("<title>Sola
 failures << "product-first meta description is missing" unless html.include?('name="description"') && html.include?("AI technology company building AI-powered products with responsible governance engineered into their foundation")
 failures << "Open Graph text metadata is incomplete" unless %w[og:type og:site_name og:title og:description].all? { |property| html.include?(%[property="#{property}"]) }
 failures << "Twitter text metadata is incomplete" unless html.include?('name="twitter:card"') && html.include?('name="twitter:title"') && html.include?('name="twitter:description"')
-failures << "shared public assets are not loaded" unless html.include?('href="site.css?v=0.22.15"') && html.include?('src="brand-config.js?v=0.24.0"') && html.include?('src="contact-config.js"') && html.include?('src="site.js?v=0.24.1"')
+failures << "shared public assets are not loaded" unless html.include?('href="site.css?v=0.22.16"') && html.include?('src="brand-config.js?v=0.24.0"') && html.include?('src="contact-config.js"') && html.include?('src="site.js?v=0.24.1"')
 favicon_references = [
   'rel="icon" href="favicon.ico" sizes="any"',
   'rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png"',
@@ -29,7 +29,7 @@ failures << "approved Solaris Lucerna favicon references are incomplete" unless 
 failures << "approved Solaris Lucerna favicon files are incomplete" unless %w[favicon.ico favicon-16x16.png favicon-32x32.png apple-touch-icon.png].all? { |filename| File.file?(File.join(app, filename)) }
 failures << "public interaction script is not cache-versioned" unless html.include?('src="site.js?v=0.24.1"')
 failures << "public navigation configuration is not cache-versioned" unless html.include?('src="brand-config.js?v=0.24.0"')
-failures << "public-site stylesheet is not cache-versioned" unless html.include?('href="site.css?v=0.22.15"')
+failures << "public-site stylesheet is not cache-versioned" unless html.include?('href="site.css?v=0.22.16"')
 failures << "centralized corporate identity is incomplete" unless config.include?('companyName: "Solaris Lucerna"') && config.include?('tagline: "Illuminating Responsible Intelligence"')
 failures << "Solaris Horizons name is not centralized" unless config.include?('name: "Solaris Horizons"') && config.include?("Solaris Lucerna's first software platform, designed to help organizations govern their adoption and use of artificial intelligence")
 failures << "retired Nexus name remains user-facing" if html.match?(/\bNexus\b/i)

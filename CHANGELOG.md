@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29 — Hide contact form after a successful send
+
+- Fixed the contact form fields, security verification and **Send Message** button staying visible beside the thank-you message after a successful send. The form's grid layout was overriding its `hidden` state; one style rule now lets it hide.
+- Updated the public `site.css` resource version so browsers load the fix, and added a responsive-test check for the rule. Wording, scripts and form behavior are unchanged.
+
 ## 2026-12-23 — Reword Solaris Horizons description sentence
 
 - Reworded the Solaris Horizons description sentence in the product section in plain language, replacing internal terms that first-time visitors may not know. The meaning is unchanged.
