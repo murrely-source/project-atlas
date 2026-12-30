@@ -160,6 +160,7 @@ h3 { font-size: clamp(1.15rem, 2vw, 1.45rem); }
 .contact-heading > p:last-child { margin-top: 1.4rem; color: var(--text-muted); }
 .contact-form-region { min-width: 0; }
 .contact-form { --contact-label-width: 10.5rem; display: grid; gap: 1.5rem; }
+.contact-form[hidden] { display: none; }
 .contact-form-grid { display: grid; grid-template-columns: 1fr; gap: .35rem; }
 .form-field, .turnstile-field { min-width: 0; display: grid; grid-template-columns: var(--contact-label-width) minmax(0, 1fr); column-gap: 1.25rem; align-items: center; }
 .form-field label, .turnstile-label { grid-column: 1; grid-row: 1; margin: 0; color: var(--soft-white); font-family: var(--font-heading); font-size: .82rem; font-weight: 600; }
